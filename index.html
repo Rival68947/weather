@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyFlow Weather Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app-background" class="app-background sunny"></div>
+
+    <div class="app-container">
+
+        <header class="header">
+
+            <div class="logo">
+                <h2>☁️ SkyFlow</h2>
+            </div>
+
+            <div class="header-utils">
+                <button id="unit-btn" class="toggle-btn">°C</button>
+                <button id="theme-btn" class="toggle-btn">🌙</button>
+            </div>
+
+        </header>
+
+
+        <section class="search-section glass-panel">
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="city-input"
+                    placeholder="Search city..."
+                    autocomplete="off"
+                >
+
+                <button id="search-btn">
+                    Search
+                </button>
+
+                <button id="geo-btn" title="Use Current Location">
+                    📍
+                </button>
+
+            </div>
+
+            <div
+                id="recent-searches"
+                class="recent-searches">
+            </div>
+
+        </section>
+
+
+        <div id="loading" class="status-msg hidden">
+            Loading weather data...
+        </div>
+
+        <div id="error" class="status-msg hidden"></div>
+
+
+        <main
+            id="weather-dashboard"
+            class="weather-dashboard">
+
+            <section class="current-weather-card">
+
+                <div class="main-info">
+
+                    <h1 id="city-country">
+                        Loading...
+                    </h1>
+
+                    <p id="date-time">
+                        --
+                    </p>
+
+                    <div class="temp-condition">
+
+                        <span
+                            id="weather-emoji"
+                            class="weather-emoji">
+                            ☀️
+                        </span>
+
+                        <span id="temperature">
+                            --
+                        </span>
+
+                        <span class="degree-symbol">
+                            °
+                        </span>
+
+                    </div>
+
+                    <h3 id="weather-desc">
+                        --
+                    </h3>
+
+                    <p id="temp-high-low">
+                        H: --° L: --°
+                    </p>
+
+                </div>
+
+
+                <div class="weather-details-grid">
+
+                    <div class="detail-item">
+                        <span class="detail-label">
+                            Feels Like
+                        </span>
+
+                        <strong id="feels-like">
+                            --
+                        </strong>
+                    </div>
+
+
+                    <div class="detail-item">
+                        <span class="detail-label">
+                            Humidity
+                        </span>
+
+                        <strong id="humidity">
+                            --
+                        </strong>
+                    </div>
+
+
+                    <div class="detail-item">
+                        <span class="detail-label">
+                            Wind Speed
+                        </span>
+
+                        <strong id="wind-speed">
+                            --
+                        </strong>
+                    </div>
+
+
+                    <div class="detail-item">
+                        <span class="detail-label">
+                            Pressure
+                        </span>
+
+                        <strong id="pressure">
+                            --
+                        </strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="forecast-section">
+
+                <h3>
+                    5-Day Forecast
+                </h3>
+
+                <div
+                    id="forecast-grid"
+                    class="forecast-grid">
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <footer class="footer">
+            <p>
+                SkyFlow Weather Dashboard • Powered by Open-Meteo API
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
